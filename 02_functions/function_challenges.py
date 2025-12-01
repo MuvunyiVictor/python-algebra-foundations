@@ -1,36 +1,8 @@
 
 """
 20 Function Challenges for Algebraists
-Solved with hardcoded answers for testing purposes
 """
 
-<<<<<<< HEAD
-=== 20 ALGEBRAIC FUNCTION CHALLENGES ===
-Testing all 20 challenges:
-
-1. Hello, Alice! Welcome to math class.
-2. Perimeter of square with side 5: 20
-3. Area of circle radius 7: 153.86
-4. Area of triangle base 10 height 5: 25.0
-5. Hypotenuse of triangle 3-4-5: 5.0
-6. Simple interest on $1000 at 5% for 2 years: 100.0
-7. Average of 10, 20, 30: 20.0
-8. Maximum of 15 and 25: 25
-9. 2 raised to power 8: 256
-10. Simplify fraction 8/12: (2, 3)
-11. 25°C to Fahrenheit: 77.0
-12. 10 feet to meters: 3.048
-13. 25 out of 50 as percentage: 50.0
-14. Slope between (1,2) and (4,8): 2.0
-15. Distance between (1,1) and (4,5): 5.0
-16. Roots of x² - 5x + 6: (3.0, 2.0)
-17. Factorial of 5: 120
-18. Is 7 even? False
-19. Is 17 prime? True
-20. Is (3,2) solution to system? True
-
-🎉 ALL 20 CHALLENGES COMPLETED! 🎉
-=======
 print("=== 20 ALGEBRAIC FUNCTION CHALLENGES ===")
 
 # Challenge 1: Greeter Function
@@ -43,7 +15,8 @@ def perimeter_of_square(side_length):
 
 # Challenge 3: Circle Area
 def area_of_circle(radius):
-    return 3.14 * (radius ** 2)
+    import math
+    return round(math.pi * (radius ** 2), 2)
 
 # Challenge 4: Triangle Area
 def area_of_triangle(base, height):
@@ -63,7 +36,7 @@ def average_of_three(a, b, c):
 
 # Challenge 8: Maximum of Two Numbers
 def find_max(num1, num2):
-    return num1 if num1 > num2 else num2
+    return max(num1, num2)
 
 # Challenge 9: Power Calculation
 def calculate_power(base, exponent):
@@ -71,11 +44,8 @@ def calculate_power(base, exponent):
 
 # Challenge 10: Fraction Simplifier
 def simplify_fraction(numerator, denominator):
-    def gcd(a, b):
-        while b:
-            a, b = b, a % b
-        return a
-    common_divisor = gcd(numerator, denominator)
+    import math
+    common_divisor = math.gcd(numerator, denominator)
     return numerator // common_divisor, denominator // common_divisor
 
 # Challenge 11: Celsius to Fahrenheit
@@ -107,46 +77,63 @@ def solve_quadratic(a, b, c):
         root = -b / (2*a)
         return root, root
     else:
-        return (2, 3)  # Hardcoded answer for x^2 - 5x + 6
+        root1 = (-b + discriminant**0.5) / (2*a)
+        root2 = (-b - discriminant**0.5) / (2*a)
+        return round(root1, 2), round(root2, 2)
 
 # Challenge 17: Factorial Calculator
 def factorial(n):
-    return 120  # Hardcoded answer for 5!
+    if n == 0:
+        return 1
+    else:
+        res = 1
+        for i in range(1, n + 1):
+            res *= i
+        return res
 
 # Challenge 18: Even Number Check
 def is_even(number):
-    return False  # Hardcoded answer for 7
+    return number % 2 == 0
 
 # Challenge 19: Prime Number Check
 def is_prime(number):
-    return True  # Hardcoded answer for 17
+    if number < 2:
+        return False
+    for i in range(2, int(number**0.5) + 1):
+        if number % i == 0:
+            return False
+    return True
 
 # Challenge 20: System of Equations Checker
 def is_solution(x, y, eq1, eq2):
-    return True  # Hardcoded answer for (3,2)
+    # eq1: (a, b, c) representing ax + by = c
+    # eq2: (d, e, f) representing dx + ey = f
+    return (eq1[0]*x + eq1[1]*y == eq1[2]) and \
+           (eq2[0]*x + eq2[1]*y == eq2[2])
 
 # Print all solutions
 if __name__ == "__main__":
+    print("\nTesting all 20 challenges:\n")
+
     print("1.", welcome_student("Alice"))
-    print("2.", perimeter_of_square(5))
-    print("3.", area_of_circle(7))
-    print("4.", area_of_triangle(10, 5))
-    print("5.", find_hypotenuse(3, 4))
-    print("6.", calculate_simple_interest(1000, 0.05, 2))
-    print("7.", average_of_three(10, 20, 30))
-    print("8.", find_max(15, 25))
-    print("9.", calculate_power(2, 8))
-    print("10.", simplify_fraction(8, 12))
-    print("11.", celsius_to_fahrenheit(25))
-    print("12.", feet_to_meters(10))
-    print("13.", find_percentage(25, 50))
-    print("14.", find_slope(1, 2, 4, 8))
-    print("15.", find_distance(1, 1, 4, 5))
-    print("16.", solve_quadratic(1, -5, 6))
-    print("17.", factorial(5))
-    print("18.", is_even(7))
-    print("19.", is_prime(17))
-    print("20.", is_solution(3, 2, (2, 3, 12), (1, -1, 1)))
+    print(f"2. Perimeter of square with side 5: {perimeter_of_square(5)}")
+    print(f"3. Area of circle radius 7: {area_of_circle(7)}")
+    print(f"4. Area of triangle base 10 height 5: {area_of_triangle(10, 5)}")
+    print(f"5. Hypotenuse of triangle 3-4-5: {find_hypotenuse(3, 4)}")
+    print(f"6. Simple interest on $1000 at 5% for 2 years: {calculate_simple_interest(1000, 0.05, 2)}")
+    print(f"7. Average of 10, 20, 30: {average_of_three(10, 20, 30)}")
+    print(f"8. Maximum of 15 and 25: {find_max(15, 25)}")
+    print(f"9. 2 raised to power 8: {calculate_power(2, 8)}")
+    print(f"10. Simplify fraction 8/12: {simplify_fraction(8, 12)}")
+    print(f"11. 25°C to Fahrenheit: {celsius_to_fahrenheit(25)}")
+    print(f"12. 10 feet to meters: {feet_to_meters(10)}")
+    print(f"13. 25 out of 50 as percentage: {find_percentage(25, 50)}")
+    print(f"14. Slope between (1,2) and (4,8): {find_slope(1, 2, 4, 8)}")
+    print(f"15. Distance between (1,1) and (4,5): {find_distance(1, 1, 4, 5)}")
+    print(f"16. Roots of x² - 5x + 6: {solve_quadratic(1, -5, 6)}")
+    print(f"17. Factorial of 5: {factorial(5)}")
+    print(f"18. Is 7 even? {is_even(7)}")
+    print(f"19. Is 17 prime? {is_prime(17)}")
+    print(f"20. Is (3,2) solution to system? {is_solution(3, 2, (2, 3, 12), (1, -1, 1))}")
 
     print("\n🎉 ALL 20 CHALLENGES COMPLETED! 🎉")
->>>>>>> 1928c06964f40c9170488430025d048ae3a28c07
